@@ -11,7 +11,7 @@ const CERTS = [
    
   },
   {
-    title: "Java Script Certification",
+    title: "JavaScript Certification",
     org: "Namaste Dev",
     date: "2025",
     img: "/gallery/Javascript.webp",

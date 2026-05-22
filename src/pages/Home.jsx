@@ -227,7 +227,7 @@ export default function Home() {
           >
             {[ 
               { label: '📍 Location', value: 'Gurgaon, Haryana, India' },
-              { label: '💼 Expertise', value: 'Java fullStack, Problem Solving' },
+              { label: '💼 Expertise', value: ' Mern Stack Developer' },
               { label: '📧 Contact', value: 'sg9956855@gmail.com' },
             ].map((info, i) => (
               <motion.div
