@@ -7,8 +7,8 @@ export default function Blog() {
   const defaultPosts = [
     {
       id: 1,
-      title: "Why I Love Building Java & Web Experiences",
-      text: "Turning ideas into clean, functional products is what motivates me. With Java, Spring Boot, and modern web tools, I love creating systems that feel intuitive, reliable, and meaningful for real users.",
+      title: "Why I Love Building Javascript & Web Experiences",
+      text: "Turning ideas into clean, functional products is what motivates me. With Javascript, React, Node, Next.js, and modern web tools, I love creating systems that feel intuitive, reliable, and meaningful for real users.",
     },
     {
       id: 2,
@@ -30,8 +30,12 @@ export default function Blog() {
   const [posts, setPosts] = useState([]);
 
   useEffect(() => {
-    const savedVotes = JSON.parse(localStorage.getItem("kd_blog_votes") || "{}");
-    const votedByUser = JSON.parse(localStorage.getItem("kd_blog_voted") || "{}");
+    const savedVotes = JSON.parse(
+      localStorage.getItem("kd_blog_votes") || "{}",
+    );
+    const votedByUser = JSON.parse(
+      localStorage.getItem("kd_blog_voted") || "{}",
+    );
     const withVotes = defaultPosts.map((p) => ({
       ...p,
       agree: savedVotes[p.id]?.agree || 0,
@@ -42,21 +46,23 @@ export default function Blog() {
   }, []);
 
   function vote(id, type) {
-    const votedByUser = JSON.parse(localStorage.getItem("kd_blog_voted") || "{}");
+    const votedByUser = JSON.parse(
+      localStorage.getItem("kd_blog_voted") || "{}",
+    );
     if (votedByUser[id]) return;
 
     const next = posts.map((p) =>
-      p.id === id ? { ...p, [type]: p[type] + 1, userVote: type } : p
+      p.id === id ? { ...p, [type]: p[type] + 1, userVote: type } : p,
     );
     setPosts(next);
 
     const votes = Object.fromEntries(
-      next.map((p) => [p.id, { agree: p.agree, disagree: p.disagree }])
+      next.map((p) => [p.id, { agree: p.agree, disagree: p.disagree }]),
     );
     localStorage.setItem("kd_blog_votes", JSON.stringify(votes));
     localStorage.setItem(
       "kd_blog_voted",
-      JSON.stringify({ ...votedByUser, [id]: type })
+      JSON.stringify({ ...votedByUser, [id]: type }),
     );
   }
 
